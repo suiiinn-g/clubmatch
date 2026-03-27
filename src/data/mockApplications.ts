@@ -114,16 +114,7 @@ export let mockApplications: Application[] = [
     submitTime: '2026-09-06 11:00',
     customAnswers: ['编程基础较弱', '没做过算法题'],
   },
-  {
-    id: 'app-104',
-    studentId: 'student-005',
-    clubId: 'club-002',
-    status: '待邀约面试',
-    matchScore: 72,
-    matchReason: '逻辑思维能力强，有一定编程基础',
-    submitTime: '2026-09-04 09:00',
-    customAnswers: ['学过Java', '做过LeetCode入门题'],
-  },
+
   {
     id: 'app-105',
     studentId: 'student-001',

@@ -9,6 +9,7 @@ import { ClubDetail } from './pages/student/ClubDetail';
 import { Apply } from './pages/student/Apply';
 import { MyApplications } from './pages/student/MyApplications';
 import { Messages } from './pages/student/Messages';
+import { StudentProfile } from './pages/student/StudentProfile';
 import { Profile } from './pages/club/Profile';
 import { Candidates } from './pages/club/Candidates';
 import { Interview } from './pages/club/Interview';
@@ -39,6 +40,7 @@ function App() {
           <Route path="/student/apply/:clubId" element={<Apply />} />
           <Route path="/student/my-applications" element={<MyApplications />} />
           <Route path="/student/messages" element={<Messages />} />
+          <Route path="/student/profile" element={<StudentProfile />} />
         </Route>
 
         {/* Club routes */}

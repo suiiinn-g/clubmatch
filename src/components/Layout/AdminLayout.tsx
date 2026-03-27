@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { CheckSquare, Settings, BarChart2, ChevronLeft } from 'lucide-react';
+import { CheckSquare, Settings, BarChart2, ChevronLeft, Menu } from 'lucide-react';
 
 const navItems = [
   { path: '/admin/dashboard', icon: BarChart2, label: '数据大盘' },
@@ -11,25 +11,42 @@ const navItems = [
 export const AdminLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const handleNav = (path: string) => {
+    navigate(path);
+    setSidebarOpen(false);
+  };
 
   return (
     <div className="flex min-h-screen bg-gray-100">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-20 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-56 bg-teal-900 text-white flex flex-col fixed h-full z-10">
+      <aside
+        className={`w-56 bg-teal-900 text-white flex flex-col fixed h-full z-30 transition-transform duration-300 ease-in-out
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}
+      >
         <div className="p-4 border-b border-teal-700">
           <button
-            onClick={() => navigate('/')}
+            onClick={() => { navigate('/'); setSidebarOpen(false); }}
             className="flex items-center gap-1 text-teal-300 hover:text-white text-sm mb-3"
           >
             <ChevronLeft size={16} />
             返回主页
           </button>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center text-white font-bold text-sm">
+            <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
               管
             </div>
-            <div>
-              <p className="font-bold text-white text-sm">学校管理端</p>
+            <div className="min-w-0">
+              <p className="font-bold text-white text-sm truncate">学校管理端</p>
               <p className="text-xs text-teal-300">系统管理员</p>
             </div>
           </div>
@@ -40,7 +57,7 @@ export const AdminLayout: React.FC = () => {
             return (
               <button
                 key={path}
-                onClick={() => navigate(path)}
+                onClick={() => handleNav(path)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-teal-600 text-white'
@@ -59,8 +76,25 @@ export const AdminLayout: React.FC = () => {
       </aside>
 
       {/* Main content */}
-      <main className="ml-56 flex-1 p-6 overflow-y-auto">
-        <Outlet />
+      <main className="flex-1 md:ml-56 min-w-0 flex flex-col">
+        {/* Mobile top bar */}
+        <div className="sticky top-0 z-10 flex items-center gap-3 px-4 py-3 bg-teal-900 shadow md:hidden">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="text-white p-1 -ml-1"
+            aria-label="打开菜单"
+          >
+            <Menu size={22} />
+          </button>
+          <div className="w-7 h-7 rounded-full bg-teal-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
+            管
+          </div>
+          <span className="text-white font-semibold text-sm">学校管理端</span>
+        </div>
+
+        <div className="flex-1 p-4 md:p-6 overflow-y-auto">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

@@ -62,23 +62,23 @@ export const Rules: React.FC = () => {
         {/* Recruit time window */}
         <div className="bg-white rounded-2xl p-6 shadow-sm">
           <h2 className="font-bold text-gray-800 mb-4">招新时间窗口</h2>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="min-w-0 overflow-hidden">
               <label className="block text-sm font-medium text-gray-700 mb-1">招新开始时间</label>
               <input
                 type="date"
                 value={config.recruitStartDate}
                 onChange={(e) => setConfig({ ...config, recruitStartDate: e.target.value })}
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full max-w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 appearance-none"
               />
             </div>
-            <div>
+            <div className="min-w-0 overflow-hidden">
               <label className="block text-sm font-medium text-gray-700 mb-1">招新结束时间</label>
               <input
                 type="date"
                 value={config.recruitEndDate}
                 onChange={(e) => setConfig({ ...config, recruitEndDate: e.target.value })}
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full max-w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 appearance-none"
               />
             </div>
           </div>
@@ -211,9 +211,9 @@ export const Rules: React.FC = () => {
         <div className="bg-teal-50 rounded-2xl p-5 border border-teal-200">
           <h3 className="font-bold text-teal-800 mb-3">当前激活配置摘要</h3>
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-white rounded-xl p-3">
+            <div className="bg-white rounded-xl p-3 col-span-2">
               <p className="text-xs text-gray-400">招新窗口</p>
-              <p className="text-sm font-semibold text-gray-800">
+              <p className="text-sm font-semibold text-gray-800 break-all">
                 {config.recruitStartDate} ~ {config.recruitEndDate}
               </p>
             </div>

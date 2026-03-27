@@ -31,25 +31,13 @@ export const StudentLayout: React.FC = () => {
           <span className="font-bold text-gray-800 text-lg">社趣</span>
           <span className="text-xs text-gray-400">ClubMatch</span>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => navigate('/student/messages')}
-            className="relative p-2 rounded-full hover:bg-gray-100"
-          >
-            <Bell size={20} className="text-gray-600" />
-            {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                {unreadCount}
-              </span>
-            )}
-          </button>
-          <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold"
-            style={{ backgroundColor: '#534AB7' }}
-          >
-            {currentStudent.name.slice(0, 1)}
-          </div>
-        </div>
+        <button
+          onClick={() => navigate('/student/profile')}
+          className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold active:opacity-80"
+          style={{ backgroundColor: '#534AB7' }}
+        >
+          {currentStudent.name.slice(0, 1)}
+        </button>
       </header>
 
       {/* Main content */}

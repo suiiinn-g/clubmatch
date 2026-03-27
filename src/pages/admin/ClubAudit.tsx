@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Eye, Check, X, AlertTriangle } from 'lucide-react';
+import { Search, Eye, Check, X, AlertTriangle, RotateCcw } from 'lucide-react';
 import { mockClubs } from '../../data/mockClubs';
 import { ClubAvatar } from '../../components/shared/ClubAvatar';
 
@@ -67,13 +67,19 @@ export const ClubAudit: React.FC = () => {
     );
   };
 
+  const handleRestore = (clubId: string) => {
+    setRecords((prev) =>
+      prev.map((r) => (r.clubId === clubId ? { ...r, status: '已通过' } : r))
+    );
+  };
+
   const selectedClub = selectedClubId ? mockClubs.find((c) => c.id === selectedClubId) : null;
   const selectedRecord = selectedClubId ? records.find((r) => r.clubId === selectedClubId) : null;
 
   return (
-    <div className="flex gap-6">
+    <div className="flex flex-col md:flex-row gap-4 md:gap-6">
       {/* Main table */}
-      <div className="flex-1">
+      <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">社团审核</h1>
@@ -82,8 +88,8 @@ export const ClubAudit: React.FC = () => {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm mb-4 flex gap-3">
-          <div className="relative flex-1">
+        <div className="bg-white rounded-2xl p-4 shadow-sm mb-4 space-y-3">
+          <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
@@ -93,12 +99,12 @@ export const ClubAudit: React.FC = () => {
               className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-0.5">
             {(['全部', '待审核', '已通过', '已驳回', '已暂停'] as const).map((s) => (
               <button
                 key={s}
                 onClick={() => setStatusFilter(s)}
-                className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                className={`flex-shrink-0 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                   statusFilter === s
                     ? 'bg-teal-600 text-white'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -112,6 +118,8 @@ export const ClubAudit: React.FC = () => {
 
         {/* Table */}
         <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+         <div className="overflow-x-auto">
+          <div className="min-w-[480px]">
           <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
             <div className="col-span-3">社团</div>
             <div className="col-span-2">负责人</div>
@@ -177,16 +185,27 @@ export const ClubAudit: React.FC = () => {
                       <AlertTriangle size={15} />
                     </button>
                   )}
+                  {status === '已暂停' && (
+                    <button
+                      onClick={() => handleRestore(clubId)}
+                      className="p-1.5 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg"
+                      title="恢复"
+                    >
+                      <RotateCcw size={15} />
+                    </button>
+                  )}
                 </div>
               </div>
             );
           })}
+          </div>{/* min-w */}
+         </div>{/* overflow-x-auto */}
         </div>
       </div>
 
       {/* Detail panel */}
       {selectedClub && selectedRecord && (
-        <div className="w-80 flex-shrink-0">
+        <div className="w-full md:w-80 md:flex-shrink-0">
           <div className="bg-white rounded-2xl shadow-sm p-5 sticky top-6">
             <h2 className="font-bold text-gray-800 mb-4">社团详情</h2>
             <div className="flex items-center gap-3 mb-4">
@@ -239,6 +258,17 @@ export const ClubAudit: React.FC = () => {
                 >
                   <X size={16} />
                   驳回申请
+                </button>
+              </div>
+            )}
+            {selectedRecord.status === '已暂停' && (
+              <div className="mt-4">
+                <button
+                  onClick={() => handleRestore(selectedClub.id)}
+                  className="w-full py-2 bg-green-500 text-white rounded-xl text-sm font-semibold hover:bg-green-600 flex items-center justify-center gap-2"
+                >
+                  <RotateCcw size={16} />
+                  恢复社团
                 </button>
               </div>
             )}

@@ -10,7 +10,7 @@ const mgmtRoles = [
     icon: Users,
     title: '🎭我是社团负责人',
     features: '候选人管理 · 面试安排 · 数据分析',
-    description: '新学期招新，来看看谁适合我们！',
+    description: '新学期招新，谁适合我们',
   },
   {
     role: 'admin' as const,
@@ -102,16 +102,16 @@ export const Home: React.FC = () => {
             <button
               key={role}
               onClick={() => handleEnter(role, path)}
-              className="bg-white/8 hover:bg-white/15 border border-white/15 rounded-2xl p-4 text-left transition-colors group"
+              className="bg-white/8 hover:bg-white/15 border border-white/15 rounded-2xl p-4 text-left transition-colors group overflow-hidden"
             >
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
                   <Icon size={15} className="text-indigo-200" />
                 </div>
-                <span className="text-white/90 text-sm font-semibold whitespace-nowrap">{title}</span>
+                <span className="text-white/90 text-sm font-semibold truncate">{title}</span>
               </div>
-              <p className="text-indigo-300/60 text-xs">{description}</p>
-              <p className="text-indigo-200/80 text-xs whitespace-nowrap mt-1">{features}</p>
+              <p className="text-indigo-300/60 text-xs whitespace-nowrap">{description}</p>
+              <p className="text-indigo-200/80 text-xs mt-1 break-keep leading-relaxed">{features}</p>
               <div className="flex items-center gap-1 mt-3 text-indigo-300/60 text-xs group-hover:text-indigo-200 transition-colors">
                 进入
                 <ArrowRight size={12} />

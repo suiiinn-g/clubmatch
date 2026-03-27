@@ -184,6 +184,8 @@ export const Interview: React.FC = () => {
           </div>
         ) : (
           <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+            <div className="min-w-[560px]">
             <div className="grid grid-cols-10 gap-2 px-4 py-3 bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
               <div className="col-span-2">姓名</div>
               <div className="col-span-2">学院</div>
@@ -239,6 +241,8 @@ export const Interview: React.FC = () => {
                 </div>
               );
             })}
+            </div>{/* min-w */}
+            </div>{/* overflow-x-auto */}
           </div>
         )}
       </div>

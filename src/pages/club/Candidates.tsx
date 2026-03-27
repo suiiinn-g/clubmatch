@@ -185,6 +185,8 @@ export const Candidates: React.FC = () => {
 
       {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+        <div className="min-w-[760px]">
         {/* Table header */}
         <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
           <div className="col-span-1">
@@ -218,8 +220,8 @@ export const Candidates: React.FC = () => {
               <ArrowUpDown size={12} />
             </button>
           </div>
-          <div className="col-span-1">状态</div>
-          <div className="col-span-2">操作</div>
+          <div className="col-span-2">状态</div>
+          <div className="col-span-1">操作</div>
         </div>
 
         {/* Table rows */}
@@ -250,24 +252,21 @@ export const Candidates: React.FC = () => {
                     </button>
                     <p className="text-xs text-gray-400">{student?.grade}</p>
                   </div>
-                  <div className="col-span-2 text-sm text-gray-600">{student?.college}</div>
+                  <div className="col-span-2 text-sm text-gray-600 truncate">{student?.college}</div>
                   <div className="col-span-2">
                     <MatchBadge score={app.matchScore} size="sm" />
                   </div>
                   <div className="col-span-2 text-xs text-gray-500">{app.submitTime}</div>
-                  <div className="col-span-1">
+                  <div className="col-span-2">
                     <StatusBadge status={app.status} />
                   </div>
-                  <div className="col-span-2 flex gap-1 flex-wrap">
-                    {actions.slice(0, 2).map((action) => (
-                      <button
-                        key={action.status}
-                        onClick={() => updateApplicationStatus(app.id, action.status)}
-                        className={`px-2 py-1 rounded-lg text-xs font-medium ${action.color} whitespace-nowrap`}
-                      >
-                        {action.label}
-                      </button>
-                    ))}
+                  <div className="col-span-1 flex items-center">
+                    <button
+                      onClick={() => setExpandedId(isExpanded ? null : app.id)}
+                      className="text-xs text-purple-600 underline-offset-2 hover:underline whitespace-nowrap"
+                    >
+                      {isExpanded ? '收起' : '操作'}
+                    </button>
                   </div>
                 </div>
 
@@ -331,6 +330,8 @@ export const Candidates: React.FC = () => {
             );
           })
         )}
+        </div>{/* min-w */}
+        </div>{/* overflow-x-auto */}
       </div>
     </div>
   );
